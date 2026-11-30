@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { api } from "../api";
 import { useAuth } from "../AuthContext";
+import Avatar from "../components/Avatar";
 import { formatDate } from "../dates";
 
 export default function Profile() {
@@ -26,33 +27,52 @@ export default function Profile() {
   }
 
   return (
-    <form className="card narrow" onSubmit={onSubmit}>
-      <h1>Your profile</h1>
-      <label>
-        Full name
-        <input
-          value={form.full_name}
-          onChange={(e) => setForm({ ...form, full_name: e.target.value })}
-          required
-        />
-      </label>
-      <label>
-        Email
-        <input
-          type="email"
-          value={form.email}
-          onChange={(e) => setForm({ ...form, email: e.target.value })}
-          required
-        />
-      </label>
-      <p className="muted">
-        Role: <strong>{user.role}</strong> · Member since {formatDate(user.created_at)}
-      </p>
-      {error && <p className="error">{error}</p>}
-      {saved && <p className="success">Profile updated.</p>}
-      <button className="btn primary" disabled={busy}>
-        {busy ? "Saving…" : "Save changes"}
-      </button>
-    </form>
+    <>
+      <div className="page-head">
+        <div>
+          <h1>Your profile</h1>
+          <p className="sub">Keep your name and email up to date.</p>
+        </div>
+      </div>
+
+      <div className="card narrow">
+        <div className="profile-top">
+          <Avatar name={user.full_name} size="lg" solid />
+          <div>
+            <strong>{user.full_name}</strong>
+            <div className="sub">{user.email}</div>
+            <div className="row">
+              <span className={`badge ${user.role}`}>{user.role}</span>
+              <span className="muted">Member since {formatDate(user.created_at)}</span>
+            </div>
+          </div>
+        </div>
+
+        <form onSubmit={onSubmit}>
+          <label>
+            Full name
+            <input
+              value={form.full_name}
+              onChange={(e) => setForm({ ...form, full_name: e.target.value })}
+              required
+            />
+          </label>
+          <label>
+            Email
+            <input
+              type="email"
+              value={form.email}
+              onChange={(e) => setForm({ ...form, email: e.target.value })}
+              required
+            />
+          </label>
+          {error && <p className="error">{error}</p>}
+          {saved && <p className="success">Profile updated.</p>}
+          <button className="btn primary" disabled={busy}>
+            {busy ? "Saving…" : "Save changes"}
+          </button>
+        </form>
+      </div>
+    </>
   );
 }

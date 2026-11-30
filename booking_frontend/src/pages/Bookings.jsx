@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { api } from "../api";
 import { useAuth } from "../AuthContext";
 import BookingForm from "../components/BookingForm";
+import { LogoIcon, PlusIcon } from "../components/Icons";
 import { formatDateTime } from "../dates";
 
 const PAGE_SIZE = 10;
@@ -85,16 +86,26 @@ export default function Bookings() {
   const from = page.total === 0 ? 0 : skip + 1;
   const to = skip + page.items.length;
 
+  // The small grey line under the heading
+  const subtitle =
+    loading && page.items.length === 0
+      ? "Loading…"
+      : `${page.total} ${page.total === 1 ? "booking" : "bookings"} found`;
+
   return (
     <>
-      <div className="row between">
-        <h1>{isAdmin ? "All bookings" : "My bookings"}</h1>
+      <div className="page-head">
+        <div>
+          <h1>{isAdmin ? "All bookings" : "My bookings"}</h1>
+          <p className="sub">{subtitle}</p>
+        </div>
         <button className="btn primary" onClick={() => setEditing({})}>
-          + New booking
+          <PlusIcon size={16} />
+          New booking
         </button>
       </div>
 
-      <form className="card filters" onSubmit={applyFilters}>
+      <form className="card toolbar" onSubmit={applyFilters}>
         <label>
           Search title
           <input value={filters.search} onChange={setFilter("search")} maxLength={100} placeholder="e.g. dentist" />
@@ -141,20 +152,32 @@ export default function Bookings() {
 
       {error && <p className="error">{error}</p>}
 
-      <div className="card">
+      <div className="card flush">
         {loading ? (
-          <p className="muted">Loading…</p>
+          <div className="page-loading">
+            <span className="spinner" />
+            Loading bookings…
+          </div>
         ) : page.items.length === 0 ? (
-          <p className="muted center">No bookings found.</p>
+          <div className="empty">
+            <span className="empty-icon">
+              <LogoIcon size={30} />
+            </span>
+            <h3>No bookings found</h3>
+            <p>Nothing matches yet. Create a booking, or change the filters above.</p>
+            <button className="btn primary" onClick={() => setEditing({})}>
+              <PlusIcon size={16} />
+              New booking
+            </button>
+          </div>
         ) : (
           <div className="table-wrap">
-            <table>
+            <table className="bookings-table">
               <thead>
                 <tr>
-                  <th>Title</th>
-                  <th>Date</th>
+                  <th>Booking</th>
+                  <th>When</th>
                   <th>Status</th>
-                  <th>Notes</th>
                   {isAdmin && <th>User</th>}
                   <th />
                 </tr>
@@ -162,18 +185,20 @@ export default function Bookings() {
               <tbody>
                 {page.items.map((b) => (
                   <tr key={b.id}>
-                    <td>
-                      <strong>{b.title}</strong>
+                    <td data-label="Booking">
+                      <div>
+                        <strong>{b.title}</strong>
+                        {b.notes && <div className="note">{b.notes}</div>}
+                      </div>
                     </td>
-                    <td>{formatDateTime(b.booking_date)}</td>
-                    <td>
+                    <td data-label="When">{formatDateTime(b.booking_date)}</td>
+                    <td data-label="Status">
                       <span className={`badge ${b.status}`}>{b.status}</span>
                     </td>
-                    <td className="notes">{b.notes || <span className="muted">—</span>}</td>
-                    {isAdmin && <td>#{b.user_id}</td>}
+                    {isAdmin && <td data-label="User">#{b.user_id}</td>}
                     <td className="actions">
                       {b.status === "pending" && (
-                        <button className="btn small" onClick={() => quickStatus(b, "confirmed")}>
+                        <button className="btn small success" onClick={() => quickStatus(b, "confirmed")}>
                           Confirm
                         </button>
                       )}
@@ -198,7 +223,7 @@ export default function Bookings() {
 
         <div className="row between pager">
           <span className="muted">
-            {from}–{to} of {page.total}
+            Showing {from}–{to} of {page.total}
           </span>
           <div className="row">
             <button

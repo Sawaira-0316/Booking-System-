@@ -9,5 +9,10 @@ export function parseApiDate(value) {
   return new Date(hasZone ? value : `${value}Z`);
 }
 
-export const formatDateTime = (value) => parseApiDate(value)?.toLocaleString() ?? "";
-export const formatDate = (value) => parseApiDate(value)?.toLocaleDateString() ?? "";
+// "Dec 5, 2026, 10:30 AM" (in the viewer's language and timezone)
+export const formatDateTime = (value) =>
+  parseApiDate(value)?.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) ?? "";
+
+// "Dec 5, 2026"
+export const formatDate = (value) =>
+  parseApiDate(value)?.toLocaleDateString(undefined, { dateStyle: "medium" }) ?? "";

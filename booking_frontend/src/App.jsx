@@ -1,24 +1,46 @@
-import { Navigate, NavLink, Outlet, Route, Routes } from "react-router-dom";
+import { Link, Navigate, NavLink, Outlet, Route, Routes } from "react-router-dom";
 import { useAuth } from "./AuthContext";
+import Avatar from "./components/Avatar";
+import { LogoIcon } from "./components/Icons";
 import AuthPage from "./pages/AuthPage";
 import Bookings from "./pages/Bookings";
 import Profile from "./pages/Profile";
 import Admin from "./pages/Admin";
+
+function PageLoading() {
+  return (
+    <div className="page-loading">
+      <span className="spinner" />
+      Loading…
+    </div>
+  );
+}
 
 function Layout() {
   const { user, logout, isAdmin } = useAuth();
   return (
     <>
       <header className="topbar">
-        <strong className="brand">Booking System</strong>
+        <Link to="/bookings" className="brand">
+          <span className="brand-logo">
+            <LogoIcon />
+          </span>
+          Booking System
+        </Link>
         <nav>
           <NavLink to="/bookings">Bookings</NavLink>
           <NavLink to="/profile">Profile</NavLink>
           {isAdmin && <NavLink to="/admin">Admin</NavLink>}
         </nav>
         <div className="spacer" />
-        <span className="muted">{user.full_name}</span>
-        <button className="btn ghost" onClick={logout}>
+        <div className="user-chip">
+          <div className="who">
+            <strong>{user.full_name}</strong>
+            <small>{user.role}</small>
+          </div>
+          <Avatar name={user.full_name} />
+        </div>
+        <button className="btn nav-btn" onClick={logout}>
           Log out
         </button>
       </header>
@@ -32,7 +54,7 @@ function Layout() {
 // Redirects to /login when signed out.
 function RequireAuth() {
   const { user, loading } = useAuth();
-  if (loading) return <p className="center muted">Loading…</p>;
+  if (loading) return <PageLoading />;
   return user ? <Layout /> : <Navigate to="/login" replace />;
 }
 
@@ -44,7 +66,7 @@ function RequireAdmin({ children }) {
 // Signed-in users don't need the login/register screens.
 function GuestOnly({ mode }) {
   const { user, loading } = useAuth();
-  if (loading) return <p className="center muted">Loading…</p>;
+  if (loading) return <PageLoading />;
   return user ? <Navigate to="/bookings" replace /> : <AuthPage mode={mode} />;
 }
 

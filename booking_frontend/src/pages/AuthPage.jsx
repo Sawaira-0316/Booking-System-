@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../AuthContext";
+import { LogoIcon } from "../components/Icons";
 
 // One component for both /login and /register.
 export default function AuthPage({ mode }) {
@@ -30,61 +31,97 @@ export default function AuthPage({ mode }) {
   }
 
   return (
-    <div className="auth-wrap">
-      <form className="card auth-card" onSubmit={onSubmit}>
-        <h1>{isRegister ? "Create account" : "Sign in"}</h1>
+    <div className="auth-shell">
+      {/* Left side: the coloured welcome panel (hidden on phones) */}
+      <aside className="auth-hero">
+        <div className="brand">
+          <span className="brand-logo">
+            <LogoIcon />
+          </span>
+          Booking System
+        </div>
 
-        {isRegister && (
+        <div className="hero-copy">
+          <h2>Book it. Track it. Done.</h2>
+          <p>Create and manage all your bookings in one clean place, from any device.</p>
+          <ul className="features">
+            <li>Create, edit and confirm bookings in seconds</li>
+            <li>Search, filter and sort your whole schedule</li>
+            <li>Secure login that keeps your data private</li>
+          </ul>
+        </div>
+
+        <small className="hero-foot">Built with React, FastAPI and PostgreSQL</small>
+      </aside>
+
+      {/* Right side: the form */}
+      <section className="auth-panel">
+        <form className="auth-card" onSubmit={onSubmit}>
+          <h1>{isRegister ? "Create your account" : "Welcome back"}</h1>
+          <p className="sub">
+            {isRegister ? "It takes less than a minute." : "Sign in to manage your bookings."}
+          </p>
+
+          {isRegister && (
+            <label>
+              Full name
+              <input
+                value={form.fullName}
+                onChange={set("fullName")}
+                placeholder="Sara Khan"
+                minLength={2}
+                maxLength={150}
+                required
+                autoComplete="name"
+              />
+            </label>
+          )}
+
           <label>
-            Full name
+            Email
             <input
-              value={form.fullName}
-              onChange={set("fullName")}
-              minLength={2}
-              maxLength={150}
+              type="email"
+              value={form.email}
+              onChange={set("email")}
+              placeholder="you@example.com"
               required
-              autoComplete="name"
+              autoComplete="email"
             />
           </label>
-        )}
 
-        <label>
-          Email
-          <input type="email" value={form.email} onChange={set("email")} required autoComplete="email" />
-        </label>
+          <label>
+            Password
+            <input
+              type="password"
+              value={form.password}
+              onChange={set("password")}
+              placeholder={isRegister ? "At least 8 characters" : "Your password"}
+              minLength={isRegister ? 8 : undefined}
+              maxLength={128}
+              required
+              autoComplete={isRegister ? "new-password" : "current-password"}
+            />
+          </label>
 
-        <label>
-          Password
-          <input
-            type="password"
-            value={form.password}
-            onChange={set("password")}
-            minLength={isRegister ? 8 : undefined}
-            maxLength={128}
-            required
-            autoComplete={isRegister ? "new-password" : "current-password"}
-          />
-          {isRegister && <small className="muted">At least 8 characters.</small>}
-        </label>
+          {error && <p className="error">{error}</p>}
 
-        {error && <p className="error">{error}</p>}
+          <button className="btn primary block" disabled={busy}>
+            {busy ? "Please wait…" : isRegister ? "Create account" : "Sign in"}
+          </button>
 
-        <button className="btn primary" disabled={busy}>
-          {busy ? "Please wait…" : isRegister ? "Create account" : "Sign in"}
-        </button>
-
-        <p className="muted center">
-          {isRegister ? (
-            <>
-              Already have an account? <Link to="/login">Sign in</Link>
-            </>
-          ) : (
-            <>
-              No account yet? <Link to="/register">Register</Link>
-            </>
-          )}
-        </p>
-      </form>
+          <p className="muted center switch">
+            {isRegister ? (
+              <>
+                Already have an account? <Link to="/login">Sign in</Link>
+              </>
+            ) : (
+              <>
+                No account yet? <Link to="/register">Register</Link>
+              </>
+            )}
+          </p>
+        </form>
+      </section>
     </div>
   );
 }
