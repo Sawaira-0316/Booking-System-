@@ -34,6 +34,11 @@ export default function AuthPage({ mode }) {
     <div className="auth-shell">
       {/* Left side: the coloured welcome panel (hidden on phones) */}
       <aside className="auth-hero">
+        {/* Soft floating circles. They are only decoration. */}
+        <span className="blob blob-1" />
+        <span className="blob blob-2" />
+        <span className="blob blob-3" />
+
         <div className="brand">
           <span className="brand-logo">
             <LogoIcon />

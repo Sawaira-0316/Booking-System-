@@ -3,7 +3,7 @@ import { api } from "../api";
 import { useAuth } from "../AuthContext";
 import BookingForm from "../components/BookingForm";
 import { LogoIcon, PlusIcon } from "../components/Icons";
-import { formatDateTime } from "../dates";
+import { formatDate, formatTime } from "../dates";
 
 const PAGE_SIZE = 10;
 const STATUSES = ["pending", "confirmed", "cancelled"];
@@ -25,8 +25,17 @@ const emptyFilters = {
   order: "desc",
 };
 
+// "Good morning", "Good afternoon" or "Good evening", from the visitor's clock
+function greeting() {
+  const hour = new Date().getHours();
+  if (hour < 12) return "Good morning";
+  if (hour < 18) return "Good afternoon";
+  return "Good evening";
+}
+
 export default function Bookings() {
-  const { isAdmin } = useAuth();
+  const { user, isAdmin } = useAuth();
+  const firstName = user.full_name.split(" ")[0];
 
   const [filters, setFilters] = useState(emptyFilters);
   // `applied` only changes when the user submits the filter form,
@@ -110,16 +119,19 @@ export default function Bookings() {
 
   return (
     <>
-      <div className="page-head">
+      <section className="hero">
         <div>
+          <p className="hero-kicker">
+            {greeting()}, {firstName}
+          </p>
           <h1>{isAdmin ? "All bookings" : "My bookings"}</h1>
-          <p className="sub">{subtitle}</p>
+          <p className="hero-sub">{subtitle}</p>
         </div>
-        <button className="btn primary" onClick={() => setEditing({})}>
+        <button className="btn light" onClick={() => setEditing({})}>
           <PlusIcon size={16} />
           New booking
         </button>
-      </div>
+      </section>
 
       <div className="tabs" role="tablist" aria-label="Filter by status">
         {TABS.map((t) => (
@@ -217,12 +229,20 @@ export default function Bookings() {
                 {page.items.map((b) => (
                   <tr key={b.id}>
                     <td data-label="Booking">
-                      <div>
-                        <strong>{b.title}</strong>
-                        {b.notes && <div className="note">{b.notes}</div>}
+                      <div className="title-cell">
+                        <span className={`title-icon ${b.status}`}>{b.title.charAt(0).toUpperCase()}</span>
+                        <div>
+                          <strong>{b.title}</strong>
+                          {b.notes && <div className="note">{b.notes}</div>}
+                        </div>
                       </div>
                     </td>
-                    <td data-label="When">{formatDateTime(b.booking_date)}</td>
+                    <td data-label="When">
+                      <div className="when">
+                        <strong>{formatDate(b.booking_date)}</strong>
+                        <span>{formatTime(b.booking_date)}</span>
+                      </div>
+                    </td>
                     <td data-label="Status">
                       <span className={`badge ${b.status}`}>{b.status}</span>
                     </td>

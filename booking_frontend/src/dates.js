@@ -16,3 +16,7 @@ export const formatDateTime = (value) =>
 // "Dec 5, 2026"
 export const formatDate = (value) =>
   parseApiDate(value)?.toLocaleDateString(undefined, { dateStyle: "medium" }) ?? "";
+
+// "10:30 AM"
+export const formatTime = (value) =>
+  parseApiDate(value)?.toLocaleTimeString(undefined, { timeStyle: "short" }) ?? "";
