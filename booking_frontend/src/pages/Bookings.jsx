@@ -8,6 +8,14 @@ import { formatDateTime } from "../dates";
 const PAGE_SIZE = 10;
 const STATUSES = ["pending", "confirmed", "cancelled"];
 
+// The tab buttons above the table. value "" means "no status filter" (show all).
+const TABS = [
+  { value: "", label: "All" },
+  { value: "pending", label: "Pending" },
+  { value: "confirmed", label: "Confirmed" },
+  { value: "cancelled", label: "Cancelled" },
+];
+
 const emptyFilters = {
   search: "",
   status: "",
@@ -61,6 +69,14 @@ export default function Bookings() {
     setSkip(0);
   }
 
+  // Clicking a tab: go back to page 1 and use that status straight away.
+  // We also update `filters` so the Status dropdown below shows the same choice.
+  function pickTab(status) {
+    setSkip(0);
+    setFilters({ ...filters, status });
+    setApplied({ ...applied, status });
+  }
+
   async function remove(b) {
     if (!window.confirm(`Delete "${b.title}"? This can't be undone.`)) return;
     try {
@@ -103,6 +119,21 @@ export default function Bookings() {
           <PlusIcon size={16} />
           New booking
         </button>
+      </div>
+
+      <div className="tabs" role="tablist" aria-label="Filter by status">
+        {TABS.map((t) => (
+          <button
+            key={t.label}
+            type="button"
+            role="tab"
+            aria-selected={applied.status === t.value}
+            className={"tab" + (applied.status === t.value ? " active" : "")}
+            onClick={() => pickTab(t.value)}
+          >
+            {t.label}
+          </button>
+        ))}
       </div>
 
       <form className="card toolbar" onSubmit={applyFilters}>

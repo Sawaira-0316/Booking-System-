@@ -180,6 +180,12 @@ td.actions .btn { margin-left: 0.3rem; }
 .badge.admin { background: var(--primary-soft); color: var(--primary); }
 .badge.user { background: #eef0f6; color: #5b6285; }
 
+/* Status tabs above the bookings table */
+.tabs { display: flex; gap: 0.25rem; width: fit-content; max-width: 100%; padding: 0.25rem; margin-bottom: 1rem; overflow-x: auto; background: #e8eaf6; border-radius: 12px; }
+.tab { font: inherit; font-size: 0.9rem; font-weight: 600; padding: 0.45rem 1.1rem; border: 0; border-radius: 9px; background: transparent; color: var(--muted); cursor: pointer; white-space: nowrap; transition: background 0.15s, color 0.15s; }
+.tab:hover { color: var(--ink); }
+.tab.active { background: var(--surface); color: var(--primary); box-shadow: 0 1px 3px rgba(27, 31, 59, 0.14); }
+
 /* ---------- 7. Popup ---------- */
 .overlay { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 1rem; background: rgba(20, 22, 50, 0.5); backdrop-filter: blur(3px); }
 .modal { width: 100%; max-width: 500px; max-height: 92vh; overflow-y: auto; background: var(--surface); border-radius: 18px; padding: 1.5rem; box-shadow: 0 24px 60px -12px rgba(20, 22, 50, 0.45); animation: pop 0.18s ease-out; }
