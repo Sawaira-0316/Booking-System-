@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { api } from "../api";
 import { parseApiDate } from "../dates";
+import { useToast } from "../ToastContext";
 import { CloseIcon } from "./Icons";
 
 // <input type="datetime-local"> wants "YYYY-MM-DDTHH:mm" in LOCAL time,
@@ -15,6 +16,7 @@ const toIso = (local) => new Date(local).toISOString();
 
 export default function BookingForm({ booking, statuses, onClose, onSaved }) {
   const editing = Boolean(booking);
+  const toast = useToast();
 
   const [form, setForm] = useState({
     title: booking?.title ?? "",
@@ -39,6 +41,7 @@ export default function BookingForm({ booking, statuses, onClose, onSaved }) {
       };
       if (editing) await api.updateBooking(booking.id, { ...payload, status: form.status });
       else await api.createBooking(payload);
+      toast.success(editing ? "Booking updated" : "Booking created");
       onSaved();
     } catch (err) {
       setError(err.message);

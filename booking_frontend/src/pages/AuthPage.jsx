@@ -2,12 +2,14 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../AuthContext";
 import { LogoIcon } from "../components/Icons";
+import { useToast } from "../ToastContext";
 
 // One component for both /login and /register.
 export default function AuthPage({ mode }) {
   const isRegister = mode === "register";
   const { login, register } = useAuth();
   const navigate = useNavigate();
+  const toast = useToast();
 
   const [form, setForm] = useState({ fullName: "", email: "", password: "" });
   const [error, setError] = useState("");
@@ -22,6 +24,7 @@ export default function AuthPage({ mode }) {
     try {
       if (isRegister) await register(form.fullName.trim(), form.email.trim(), form.password);
       else await login(form.email.trim(), form.password);
+      toast.success(isRegister ? "Account created. Welcome!" : "Welcome back!");
       navigate("/bookings", { replace: true });
     } catch (err) {
       setError(err.message);

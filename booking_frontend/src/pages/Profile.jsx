@@ -3,22 +3,22 @@ import { api } from "../api";
 import { useAuth } from "../AuthContext";
 import Avatar from "../components/Avatar";
 import { formatDate } from "../dates";
+import { useToast } from "../ToastContext";
 
 export default function Profile() {
   const { user, setUser } = useAuth();
+  const toast = useToast();
   const [form, setForm] = useState({ full_name: user.full_name, email: user.email });
   const [error, setError] = useState("");
-  const [saved, setSaved] = useState(false);
   const [busy, setBusy] = useState(false);
 
   async function onSubmit(e) {
     e.preventDefault();
     setError("");
-    setSaved(false);
     setBusy(true);
     try {
       setUser(await api.updateMe(form));
-      setSaved(true);
+      toast.success("Profile updated");
     } catch (err) {
       setError(err.message);
     } finally {
@@ -67,7 +67,6 @@ export default function Profile() {
             />
           </label>
           {error && <p className="error">{error}</p>}
-          {saved && <p className="success">Profile updated.</p>}
           <button className="btn primary" disabled={busy}>
             {busy ? "Saving…" : "Save changes"}
           </button>

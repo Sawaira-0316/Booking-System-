@@ -3,9 +3,11 @@ import { api } from "../api";
 import { useAuth } from "../AuthContext";
 import Avatar from "../components/Avatar";
 import { formatDate } from "../dates";
+import { useToast } from "../ToastContext";
 
 export default function Admin() {
   const { user: me } = useAuth();
+  const toast = useToast();
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -19,12 +21,12 @@ export default function Admin() {
   }, []);
 
   async function changeRole(id, role) {
-    setError("");
     try {
       const updated = await api.setUserRole(id, role);
       setUsers((list) => list.map((u) => (u.id === id ? updated : u)));
+      toast.success(`${updated.full_name} is now ${role === "admin" ? "an admin" : "a user"}`);
     } catch (err) {
-      setError(err.message);
+      toast.error(err.message);
     }
   }
 

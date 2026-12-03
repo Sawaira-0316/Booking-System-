@@ -4,6 +4,7 @@ import { useAuth } from "../AuthContext";
 import BookingForm from "../components/BookingForm";
 import { LogoIcon, PlusIcon } from "../components/Icons";
 import { formatDate, formatTime } from "../dates";
+import { useToast } from "../ToastContext";
 
 const PAGE_SIZE = 10;
 const STATUSES = ["pending", "confirmed", "cancelled"];
@@ -35,6 +36,7 @@ function greeting() {
 
 export default function Bookings() {
   const { user, isAdmin } = useAuth();
+  const toast = useToast();
   const firstName = user.full_name.split(" ")[0];
 
   const [filters, setFilters] = useState(emptyFilters);
@@ -90,20 +92,22 @@ export default function Bookings() {
     if (!window.confirm(`Delete "${b.title}"? This can't be undone.`)) return;
     try {
       await api.deleteBooking(b.id);
+      toast.success(`"${b.title}" was deleted`);
       // If that was the last item on a later page, step back one page.
       if (page.items.length === 1 && skip > 0) setSkip(Math.max(0, skip - PAGE_SIZE));
       else load();
     } catch (err) {
-      setError(err.message);
+      toast.error(err.message);
     }
   }
 
   async function quickStatus(b, status) {
     try {
       await api.updateBooking(b.id, { status });
+      toast.success(`"${b.title}" is now ${status}`);
       load();
     } catch (err) {
-      setError(err.message);
+      toast.error(err.message);
     }
   }
 
