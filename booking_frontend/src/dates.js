@@ -20,3 +20,11 @@ export const formatDate = (value) =>
 // "10:30 AM"
 export const formatTime = (value) =>
   parseApiDate(value)?.toLocaleTimeString(undefined, { timeStyle: "short" }) ?? "";
+
+// "Good morning", "Good afternoon" or "Good evening", from the visitor's clock
+export function greeting() {
+  const hour = new Date().getHours();
+  if (hour < 12) return "Good morning";
+  if (hour < 18) return "Good afternoon";
+  return "Good evening";
+}

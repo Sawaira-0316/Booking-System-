@@ -4,6 +4,7 @@ import Avatar from "./components/Avatar";
 import { LogoIcon } from "./components/Icons";
 import AuthPage from "./pages/AuthPage";
 import Bookings from "./pages/Bookings";
+import Dashboard from "./pages/Dashboard";
 import Profile from "./pages/Profile";
 import Admin from "./pages/Admin";
 
@@ -21,13 +22,14 @@ function Layout() {
   return (
     <>
       <header className="topbar">
-        <Link to="/bookings" className="brand">
+        <Link to="/dashboard" className="brand">
           <span className="brand-logo">
             <LogoIcon />
           </span>
           Booking System
         </Link>
         <nav>
+          <NavLink to="/dashboard">Dashboard</NavLink>
           <NavLink to="/bookings">Bookings</NavLink>
           <NavLink to="/profile">Profile</NavLink>
           {isAdmin && <NavLink to="/admin">Admin</NavLink>}
@@ -60,14 +62,14 @@ function RequireAuth() {
 
 function RequireAdmin({ children }) {
   const { isAdmin } = useAuth();
-  return isAdmin ? children : <Navigate to="/bookings" replace />;
+  return isAdmin ? children : <Navigate to="/dashboard" replace />;
 }
 
 // Signed-in users don't need the login/register screens.
 function GuestOnly({ mode }) {
   const { user, loading } = useAuth();
   if (loading) return <PageLoading />;
-  return user ? <Navigate to="/bookings" replace /> : <AuthPage mode={mode} />;
+  return user ? <Navigate to="/dashboard" replace /> : <AuthPage mode={mode} />;
 }
 
 export default function App() {
@@ -76,6 +78,7 @@ export default function App() {
       <Route path="/login" element={<GuestOnly mode="login" />} />
       <Route path="/register" element={<GuestOnly mode="register" />} />
       <Route element={<RequireAuth />}>
+        <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/bookings" element={<Bookings />} />
         <Route path="/profile" element={<Profile />} />
         <Route
@@ -87,7 +90,7 @@ export default function App() {
           }
         />
       </Route>
-      <Route path="*" element={<Navigate to="/bookings" replace />} />
+      <Route path="*" element={<Navigate to="/dashboard" replace />} />
     </Routes>
   );
 }

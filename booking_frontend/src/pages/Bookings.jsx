@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { api } from "../api";
 import { useAuth } from "../AuthContext";
 import BookingForm from "../components/BookingForm";
 import { LogoIcon, PlusIcon } from "../components/Icons";
-import { formatDate, formatTime } from "../dates";
+import { formatDate, formatTime, greeting } from "../dates";
 import { useToast } from "../ToastContext";
 
 const PAGE_SIZE = 10;
@@ -26,23 +27,19 @@ const emptyFilters = {
   order: "desc",
 };
 
-// "Good morning", "Good afternoon" or "Good evening", from the visitor's clock
-function greeting() {
-  const hour = new Date().getHours();
-  if (hour < 12) return "Good morning";
-  if (hour < 18) return "Good afternoon";
-  return "Good evening";
-}
-
 export default function Bookings() {
   const { user, isAdmin } = useAuth();
   const toast = useToast();
   const firstName = user.full_name.split(" ")[0];
 
-  const [filters, setFilters] = useState(emptyFilters);
+  // The dashboard cards link here with a status ("pending"...), so start on that tab.
+  const location = useLocation();
+  const startFilters = { ...emptyFilters, status: location.state?.status ?? "" };
+
+  const [filters, setFilters] = useState(startFilters);
   // `applied` only changes when the user submits the filter form,
   // so typing in the search box doesn't fire a request per keystroke.
-  const [applied, setApplied] = useState(emptyFilters);
+  const [applied, setApplied] = useState(startFilters);
   const [skip, setSkip] = useState(0);
 
   const [page, setPage] = useState({ items: [], total: 0, has_more: false });

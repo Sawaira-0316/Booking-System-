@@ -252,6 +252,42 @@ td.actions .btn { margin-left: 0.3rem; }
 .auth-card .btn.block { margin-top: 0.4rem; }
 .auth-card .switch { margin: 1.5rem 0 0; }
 
+/* ---------- 8b. Dashboard ---------- */
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+.stat { display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.2rem; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); color: var(--ink); text-decoration: none; transition: transform 0.18s, border-color 0.18s, box-shadow 0.2s; }
+.stat:hover { transform: translateY(-3px); border-color: rgba(255, 122, 140, 0.4); box-shadow: var(--shadow), var(--glow); }
+.stat-icon { display: grid; place-items: center; flex: none; width: 50px; height: 50px; border-radius: 14px; background: var(--primary-soft); color: var(--accent); }
+.stat.pending .stat-icon { background: var(--warning-soft); color: var(--warning); }
+.stat.confirmed .stat-icon { background: var(--success-soft); color: var(--success); }
+.stat.cancelled .stat-icon { background: var(--neutral-soft); color: var(--neutral); }
+.stat-number { display: block; font-size: 2rem; font-weight: 800; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.stat-label { display: block; margin-top: 0.3rem; color: var(--muted); font-size: 0.85rem; }
+
+.dash-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 1.25rem; align-items: start; }
+.dash-grid > .card { margin-bottom: 0; min-width: 0; }
+.section-title { font-size: 1.1rem; }
+.dist { display: flex; height: 14px; margin: 1.1rem 0 0.9rem; overflow: hidden; border-radius: 999px; background: var(--neutral-soft); }
+.dist span { height: 100%; transition: width 0.6s ease; }
+.dist .pending { background: var(--warning); }
+.dist .confirmed { background: var(--success); }
+.dist .cancelled { background: #6d6874; }
+.legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; color: var(--muted); font-size: 0.85rem; }
+.legend i { display: inline-block; width: 9px; height: 9px; margin-right: 0.45rem; border-radius: 50%; }
+.legend .pending { background: var(--warning); }
+.legend .confirmed { background: var(--success); }
+.legend .cancelled { background: #6d6874; }
+
+.up-list { list-style: none; margin: 0.75rem 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
+.up-item { display: flex; align-items: center; gap: 1rem; padding: 0.65rem 0.5rem; border-radius: 12px; transition: background 0.15s; }
+.up-item:hover { background: var(--hover); }
+.up-item .grow { flex: 1; min-width: 0; }
+.up-item .grow strong { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.up-time { display: block; color: var(--muted); font-size: 0.85rem; }
+.date-chip { display: grid; place-items: center; flex: none; width: 52px; height: 56px; border-radius: 14px; background: var(--primary-soft); color: var(--accent); line-height: 1.1; text-align: center; }
+.date-chip strong { font-size: 1.25rem; color: var(--ink); }
+.date-chip span { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; }
+.up-empty { display: flex; align-items: center; gap: 0.7rem; margin-top: 1rem; padding: 1rem; border-radius: 12px; background: var(--surface-2); color: var(--muted); }
+
 /* ---------- 8c. Toast messages ---------- */
 .toasts { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 100; display: grid; gap: 0.6rem; width: min(390px, calc(100vw - 2rem)); pointer-events: none; }
 .toast { position: relative; overflow: hidden; pointer-events: auto; display: flex; align-items: center; gap: 0.75rem; padding: 0.8rem 0.7rem 0.8rem 0.9rem; border-radius: 14px; background: #1c1c24; border: 1px solid var(--line); box-shadow: 0 22px 46px -16px rgba(0, 0, 0, 0.9); animation: toast-in 0.28s ease-out; }
@@ -310,8 +346,13 @@ td.actions .btn { margin-left: 0.3rem; }
   .bookings-table td.actions .btn { margin: 0 0.35rem 0 0; }
   .note { max-width: 190px; }
 }
+@media (max-width: 900px) {
+  .dash-grid { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 560px) {
   .toasts { right: 0.75rem; left: 0.75rem; bottom: 0.75rem; width: auto; }
+  .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat { flex-direction: column; align-items: flex-start; gap: 0.7rem; padding: 1rem; }
   .tabs { width: 100%; justify-content: space-between; }
   .tab { padding: 0.45rem 0.6rem; font-size: 0.85rem; }
 }

@@ -25,7 +25,7 @@ export default function AuthPage({ mode }) {
       if (isRegister) await register(form.fullName.trim(), form.email.trim(), form.password);
       else await login(form.email.trim(), form.password);
       toast.success(isRegister ? "Account created. Welcome!" : "Welcome back!");
-      navigate("/bookings", { replace: true });
+      navigate("/dashboard", { replace: true });
     } catch (err) {
       setError(err.message);
     } finally {
